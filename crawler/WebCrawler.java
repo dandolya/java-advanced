@@ -21,7 +21,7 @@ public class WebCrawler implements Crawler, NewCrawler {
      * @param downloader downloader by that will be downloading pages or files.
      * @param downloaders number of maximum threads that can be used for downloading pages or files.
      * @param extractors number of maximum threads that can be used for extracting links from {@link Document}
-     * @param perHost number of maximum threads for one host (unused because {@code perHost} <= {@code downloaders})
+     * @param perHost requested per-host limit (not enforced)
      */
     public WebCrawler(Downloader downloader, int downloaders, int extractors, int perHost) {
         this.downloader = downloader;
@@ -133,7 +133,6 @@ public class WebCrawler implements Crawler, NewCrawler {
      */
     @Override
     public void close() {
-        //note -- эти проверки не требуются\
             downloadExecutor.close();
             extractExecutor.close();
     }
@@ -149,8 +148,6 @@ public class WebCrawler implements Crawler, NewCrawler {
      * @param args contains arguments for download in the next structure: WebCrawler url [depth [downloads [extractors [perHost]]]]
      */
     public static void main(String[] args) {
-        //note -- стоит добавить проверку аргументов на количество и на то что сам args не null, а также
-        //требуется таки запустить обход.
         if (args == null || args.length > 5 || args.length == 0) {
             System.err.println("incorrect count of arguments, please try again");
             return;

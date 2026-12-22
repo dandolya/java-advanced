@@ -231,148 +231,23 @@ public class Implementor implements Impler, JarImpler {
      * If {@code args} contains 3 {@link String} and first one is "-jar" option, than trying to create .jar file by second argument
      * with third argument as name.
      *
-     * @param args massive with parameters
+     * @param args command-line arguments
      */
     public static void main(String[] args) {
         try {
             if (args.length == 1) {
                 new Implementor().implement(Class.forName(args[0]), Path.of(""));
             } else if (args.length == 3 && args[0].equals("-jar")) {
-                new Implementor().implementJar(Class.forName(args[0]), Path.of(args[2]));
+                new Implementor().implementJar(Class.forName(args[1]), Path.of(args[2]));
             } else {
                 System.err.println("wrong arguments");
             }
         } catch (ImplerException e) {
             System.err.println("can't create java class\n" + e.getMessage());
         } catch (ClassNotFoundException e) {
-            System.err.println("no such class: " + args[0]);
+            System.err.println("no such class: " + e.getMessage());
         } catch (InvalidPathException e) {
-            System.err.println("no such path: " + args[2]);
+            System.err.println("no such path: " + e.getInput());
         }
     }
 }
-
-// note -- jar_script.bat не работает
-
-//error: file not found: java-advanced-2025\modules\info.kgeorgiy.java.advanced.implementor\info\kgeorgiy\java\advanced\implementor\ImplerException.java
-//Usage: javac <options> <source files>
-//use --help for a list of possible options
-//error: file not found: java-advanced-2025\modules\info.kgeorgiy.java.advanced.implementor\info\kgeorgiy\java\advanced\implementor\Impler.java
-//Usage: javac <options> <source files>
-//use --help for a list of possible options
-//error: file not found: java-advanced-2025\modules\info.kgeorgiy.java.advanced.implementor.tools\info\kgeorgiy\java\advanced\implementor\tools\JarImpler.java
-//Usage: javac <options> <source files>
-//use --help for a list of possible options
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:3: error: package info.kgeorgiy.java.advanced.implementor does not exist
-//import info.kgeorgiy.java.advanced.implementor.Impler;
-//                                              ^
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:4: error: package info.kgeorgiy.java.advanced.implementor does not exist
-//import info.kgeorgiy.java.advanced.implementor.ImplerException;
-//                                              ^
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:5: error: package info.kgeorgiy.java.advanced.implementor.tools does not exist
-//import info.kgeorgiy.java.advanced.implementor.tools.JarImpler;
-//                                                    ^
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:26: error: cannot find symbol
-//public class Implementor implements Impler, JarImpler {
-//                                    ^
-//  symbol: class Impler
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:26: error: cannot find symbol
-//public class Implementor implements Impler, JarImpler {
-//                                            ^
-//  symbol: class JarImpler
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:126: error: cannot find symbol
-//    public void implement(Class<?> token, Path root) throws ImplerException {
-//                                                            ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:157: error: cannot find symbol
-//    private static Path getClassPath(Class<?> aClass) throws ImplerException {
-//                                                             ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:172: error: cannot find symbol
-//    private static void compile(String name, Class<?> aInterface) throws ImplerException {
-//                                                                         ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:196: error: cannot find symbol
-//    public void implementJar(Class<?> aClass, Path path) throws ImplerException {
-//                                                                ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:125: error: method does not override or implement a method from a supertype
-//    @Override
-//    ^
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:128: error: cannot find symbol
-//            throw new ImplerException("can't implements by private class");
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:131: error: cannot find symbol
-//            throw new ImplerException("first argument can be interface only");
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:142: error: cannot find symbol
-//                throw new ImplerException("can't create or write to file", e);
-//                          ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:145: error: cannot find symbol
-//            throw new ImplerException("can't create path to file", e);
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:161: error: cannot find symbol
-//            throw new ImplerException("can't create path ", e);
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:175: error: cannot find symbol
-//            throw new ImplerException("Could not find java compiler, include tools.jar to classpath");
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:181: error: cannot find symbol
-//                throw new ImplerException("compile error, code: " + exitCode);
-//                          ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:184: error: cannot find symbol
-//            throw new ImplerException("null", e);
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:195: error: method does not override or implement a method from a supertype
-//    @Override
-//    ^
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:198: error: cannot find symbol
-//            throw new ImplerException("path can't be null");
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:209: error: cannot find symbol
-//            throw new ImplerException("can't create dir", e);
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:218: error: cannot find symbol
-//            throw new ImplerException("can't create jar file", e);
-//                      ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//..\java-solutions\info\kgeorgiy\ja\dolia\implementor\Implementor.java:245: error: cannot find symbol
-//        } catch (ImplerException e) {
-//                 ^
-//  symbol:   class ImplerException
-//  location: class Implementor
-//23 errors
-//info : no such file or directory
-
-
-//note -- javadoc_script.bat также не работает
-
-//error: File not found: "java-advanced-2025\modules\info.kgeorgiy.java.advanced.implementor\info\kgeorgiy\java\advanced\implementor\ImplerException.java"
-//1 error
-
-//note -- jar-файл должен быть запускаемым (в MANIFEST.MF должны быть атрибуты Main-Class и Class-Path)

@@ -1,7 +1,6 @@
 package info.kgeorgiy.ja.dolia.iterative;
 
 import info.kgeorgiy.java.advanced.iterative.ScalarIP;
-import info.kgeorgiy.java.advanced.mapper.ParallelMapper;
 
 import java.util.*;
 import java.util.function.BiFunction;
@@ -20,17 +19,18 @@ public class IterativeParallelism implements ScalarIP {
 
     }
 
-    private List<Integer> createNThreads
-            (int n, int listSize, TriFunction<Integer, Integer, List<Integer>, Runnable> createRunnable) throws InterruptedException {
+    private <R> List<R> createNThreads
+            (int n, int listSize, TriFunction<Integer, Integer, List<R>, Runnable> createRunnable) throws InterruptedException {
         n = Math.min(n, listSize);
         int startIndex = 0;
-        List<Integer> result = new ArrayList<>();
+        List<R> result = new ArrayList<>();
         Thread[] threads = new Thread[n];
-        List<List<Integer>> localResults = new ArrayList<>();
+        List<List<R>> localResults = new ArrayList<>();
         for (int i = 0; i < n; i++) {
-            List<Integer> localResult = new ArrayList<>();
-            threads[i] = new Thread(createRunnable.apply(startIndex, ((i + 1) * listSize) / n, localResult));
-            startIndex = ((i + 1) * listSize) / n;
+            List<R> localResult = new ArrayList<>();
+            int endIndex = (int) ((long) (i + 1) * listSize / n);
+            threads[i] = new Thread(createRunnable.apply(startIndex, endIndex, localResult));
+            startIndex = endIndex;
             localResults.add(localResult);
             threads[i].start();
         }
@@ -166,10 +166,16 @@ public class IterativeParallelism implements ScalarIP {
      */
     @Override
     public <T> long sumIndices(int threads, List<? extends T> list, Predicate<? super T> predicate) throws InterruptedException {
-        BiFunction<Integer, Integer, Integer> update = (i1, i2) ->
-                (i1 == -1 ? 0 : i1) + (predicate.test(list.get(i2)) ? i2 : 0);
-        List<Integer> result = createNThreads(threads, list.size(), createRun(update, false));
-        return getResult(result, 0, Integer::sum);
+        List<Long> partialSums = createNThreads(threads, list.size(), (start, end, result) -> () -> {
+            long sum = 0;
+            for (int i = start; i < end; i++) {
+                if (predicate.test(list.get(i))) {
+                    sum += i;
+                }
+            }
+            result.add(sum);
+        });
+        return partialSums.stream().mapToLong(Long::longValue).sum();
     }
 
     @FunctionalInterface
